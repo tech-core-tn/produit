@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TECHCORE | Offre Spéciale</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    <script>
+        // CONFIGURATION FIREBASE
+        const firebaseConfig = {
+            apiKey: "AIzaSyCDhhb_phIdetXIbfBpHDxh9wSNgGvb7JM",
+            authDomain: "techcore-8caca.firebaseapp.com",
+            projectId: "techcore-8caca",
+            storageBucket: "techcore-8caca.firebasestorage.app",
+            messagingSenderId: "330846948877",
+            appId: "1:330846948877:web:3ea8286182e57c35208f44"
+        };
+        firebase.initializeApp(firebaseConfig);
+    </script>
+
+    <style>
+        /* CSS special bch l-photo tkbar ki nclickou 3liha */
+        .zoom-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            cursor: zoom-out;
+        }
+        .zoom-overlay img {
+            max-width: 95%;
+            max-height: 90vh;
+            object-fit: contain;
+            border-radius: 10px;
+            box-shadow: 0 0 30px rgba(0, 242, 255, 0.3);
+        }
+        /* Fix sghir lel responsive fl-mobile */
+        @media (max-width: 768px) {
+            .modal-grid {
+                grid-template-columns: 1fr !important;
+                gap: 30px !important;
+                padding: 20px !important;
+            }
+            .app-container {
+                padding: 10px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">TECH<span>CORE</span></div>
+        <a href="https://tech-core-tn.github.io/tech-core/" class="contact-btn" style="border-color: var(--accent);">
+            <span>🏠</span> <span>Home Store</span>
+        </a>
+    </header>
+
+    <div class="app-container" style="display: flex; justify-content: center; align-items: center; padding: 40px 20px;">
+        
+        <div class="modal-grid" style="display: grid; grid-template-columns: 1fr 1fr; max-width: 1000px; width: 100%; background: var(--bg-side); padding: 40px; border-radius: 30px; border: 1px solid var(--glass); gap: 40px;">
+            
+            <div class="product-promo-side" style="text-align: center;">
+                <img src="https://agricultural-beige-js9lgoqkfs.edgeone.app/98d00fcd-aaa1-4a13-91c7-ebc62d5e2647.jpg" id="promoImg" onclick="openZoom()" style="width: 100%; max-height: 350px; object-fit: contain; background: #000; padding: 20px; border-radius: 20px; border: 1px solid var(--glass); cursor: zoom-in;">
+                
+                <h2 style="margin-top: 20px; font-size: 1.8rem; font-weight: 800;">Offre Spéciale Sponsoring</h2>
+                <p style="color: var(--accent); font-size: 1.8rem; font-weight: 800; margin: 10px 0;">40 DT</p>
+                <p style="color: var(--text-p); font-size: 0.95rem;">Profitez de cette offre exclusive avec livraison gratuite sur toute la Tunisie !!</p>
+                <p style="font-size: 0.8rem; color: var(--accent); margin-top: 5px; opacity: 0.7;">✨ Cliquez sur l'image pour l'agrandir</p>
+            </div>
+
+            <div class="form-promo-side" style="background: var(--card-bg); padding: 30px; border-radius: 20px; border: 1px solid var(--glass);">
+                <h3 style="margin-bottom: 20px; text-align: center; font-size: 1.3rem;">Commander le Produit</h3>
+                
+                <form id="landingOrderForm" style="display: flex; flex-direction: column; gap: 15px;">
+                    <input type="text" id="lName" placeholder="اسمك" required style="padding:14px; border-radius:10px; background:var(--bg-main); border:1px solid var(--glass); color:white; width: 100%;">
+                    
+                    <input type="tel" id="lPhone" placeholder="رفم الهاتف (8 chiffres)" required style="padding:14px; border-radius:10px; background:var(--bg-main); border:1px solid var(--glass); color:white; width: 100%;">
+                    
+                    <input type="text" id="lColor" placeholder="اللون" required style="padding:14px; border-radius:10px; background:var(--bg-main); border:1px solid var(--glass); color:white; width: 100%;">
+                    
+                    <select id="lModel" required style="padding:14px; border-radius:10px; background:var(--bg-main); border:1px solid var(--glass); color:white; width: 100%; cursor: pointer;">
+                        <option value="" disabled selected style="color: #666;">اختر نوع الهاتف</option>
+                        <option value="13">iPhone 13</option>
+                        <option value="13 Pro">iPhone 13 Pro</option>
+                        <option value="13 Pro Max">iPhone 13 Pro Max</option>
+                        <option value="14">iPhone 14</option>
+                        <option value="14 Pro">iPhone 14 Pro</option>
+                        <option value="14 Pro Max">iPhone 14 Pro Max</option>
+                        <option value="15">iPhone 15</option>
+                        <option value="15 Pro">iPhone 15 Pro</option>
+                        <option value="15 Pro Max">iPhone 15 Pro Max</option>
+                        <option value="16 Pro Max">iPhone 16 Pro Max</option>
+                    </select>
+                    
+                    <textarea id="lAddress" placeholder="Adresse complète de livraison (Gouvernorat, Ville...)" required style="padding:14px; border-radius:10px; background:var(--bg-main); border:1px solid var(--glass); color:white; height: 100px; width: 100%; resize: none;"></textarea>
+                    
+                    <button type="submit" class="btn-buy" style="margin-top: 10px;">CONFIRMER MA COMMANDE</button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="zoomOverlay" class="zoom-overlay" onclick="closeZoom()">
+        <img src="https://agricultural-beige-js9lgoqkfs.edgeone.app/98d00fcd-aaa1-4a13-91c7-ebc62d5e2647.jpg" alt="Zoom Produit">
+    </div>
+
+    <script>
+        const db = firebase.database();
+
+        // Functions mta3 zoom l-photo
+        function openZoom() {
+            document.getElementById('zoomOverlay').style.display = 'flex';
+            document.body.style.overflow = 'hidden'; 
+        }
+
+        function closeZoom() {
+            document.getElementById('zoomOverlay').style.display = 'none';
+            document.body.style.overflow = 'auto'; 
+        }
+
+        // Envoi lel Firebase
+        document.getElementById('landingOrderForm').onsubmit = (e) => {
+            e.preventDefault();
+            const oId = Date.now();
+            
+            const selectedModel = document.getElementById('lModel').value;
+            const enteredColor = document.getElementById('lColor').value;
+
+            const order = {
+                id: oId,
+                client: document.getElementById('lName').value,
+                phone: document.getElementById('lPhone').value,
+                address: document.getElementById('lAddress').value,
+                // Hna l-items faha el-Modèle m3a el-Couleur ndhaf bch tal9ahom mriglin fil admin panel
+                items: [{ name: "Landing Page | Modèle: iPhone " + selectedModel + " | Couleur: " + enteredColor, price: "40 DT" }],
+                total: "40 DT",
+                date: new Date().toLocaleString()
+            };
+
+            db.ref('orders/' + oId).set(order).then(() => {
+                alert("Votre commande a été enregistrée avec succès ! Notre équipe va vous contacter.");
+                document.getElementById('landingOrderForm').reset();
+            }).catch(err => alert("Erreur: " + err.message));
+        };
+    </script>
+</body>
+</html>
